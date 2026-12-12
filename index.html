@@ -48,6 +48,22 @@ body{
 @keyframes scint{0%,100%{opacity:.15}50%{opacity:1;box-shadow:0 0 6px 1px rgba(255,255,255,.8)}}
 #neige{position:fixed;inset:0;z-index:1;pointer-events:none}
 
+/* ===== Le traîneau ===== */
+.ciel-traineau{position:fixed;inset:0;z-index:1;pointer-events:none;perspective:900px;overflow:hidden}
+.traineau{position:absolute;left:0;top:0;width:300px;will-change:transform;transform-style:preserve-3d}
+.traineau .sens{transform-origin:50% 50%;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.traineau svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.traineau .vol{animation:flotte 1.6s ease-in-out infinite}
+@keyframes flotte{50%{transform:translateY(-6px)}}
+.patte{transform-box:fill-box;transform-origin:50% 0;animation:galop .45s ease-in-out infinite alternate}
+.patte.b{animation-delay:-.22s}
+@keyframes galop{from{transform:rotate(28deg)}to{transform:rotate(-28deg)}}
+.nez{animation:nez 1.2s ease-in-out infinite}
+@keyframes nez{50%{opacity:.55}}
+.poussiere{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe7a6;
+  box-shadow:0 0 8px 2px rgba(255,220,140,.8);pointer-events:none;animation:poussiere 1.1s ease-out forwards}
+@keyframes poussiere{to{transform:translate(var(--px),var(--py)) scale(.2);opacity:0}}
+
 main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:96px 22px 0}
 
 /* ===== En-tête ===== */
@@ -211,6 +227,71 @@ h1 i{font-weight:500;font-style:italic}
   <div id="etoiles"></div>
 </div>
 <canvas id="neige" aria-hidden="true"></canvas>
+<div class="ciel-traineau" aria-hidden="true">
+  <div class="traineau" id="traineau"><div class="sens" id="sens"><div class="vol">
+    <svg viewBox="0 0 300 120">
+      <defs>
+        <linearGradient id="tr-rouge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2524a"/><stop offset="1" stop-color="#9e2a2a"/></linearGradient>
+        <linearGradient id="tr-or" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6dc9c"/><stop offset="1" stop-color="#c9973f"/></linearGradient>
+        <linearGradient id="tr-renne" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7713f"/><stop offset="1" stop-color="#6e4422"/></linearGradient>
+        <radialGradient id="tr-nez"><stop offset="0" stop-color="#ff6b5b"/><stop offset=".45" stop-color="#ff2d2d"/><stop offset="1" stop-color="rgba(255,45,45,0)"/></radialGradient>
+      </defs>
+      <!-- rênes -->
+      <path d="M118 52 Q170 66 208 56 Q236 50 262 54" stroke="#e9c77d" stroke-width="1.6" fill="none"/>
+      <!-- renne arrière -->
+      <g transform="translate(196 44)">
+        <g class="patte"><rect x="-12" y="8" width="3" height="16" rx="1.5" fill="#5c3a1d"/></g>
+        <g class="patte b"><rect x="-6" y="8" width="3" height="16" rx="1.5" fill="#5c3a1d"/></g>
+        <g class="patte b"><rect x="8" y="8" width="3" height="16" rx="1.5" fill="#5c3a1d"/></g>
+        <g class="patte"><rect x="13" y="8" width="3" height="16" rx="1.5" fill="#5c3a1d"/></g>
+        <ellipse cx="2" cy="6" rx="18" ry="8.5" fill="url(#tr-renne)"/>
+        <path d="M14 2 Q20 -8 24 -12 L30 -10 Q26 -2 20 6Z" fill="url(#tr-renne)"/>
+        <ellipse cx="30" cy="-12" rx="7" ry="4.5" fill="#8a5a30"/>
+        <path d="M26 -15 L22 -26 M24 -21 L18 -24 M28 -15 L30 -27 M29.5 -22 L35 -25" stroke="#e8d3a6" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="31" cy="-13.5" r="1.1" fill="#1b1b1b"/>
+        <path d="M-16 4 Q-22 2 -20 -2" stroke="#6e4422" stroke-width="3" stroke-linecap="round" fill="none"/>
+      </g>
+      <!-- renne de tête, au nez rouge -->
+      <g transform="translate(252 46)">
+        <g class="patte b"><rect x="-12" y="8" width="3" height="16" rx="1.5" fill="#5c3a1d"/></g>
+        <g class="patte"><rect x="-6" y="8" width="3" height="16" rx="1.5" fill="#5c3a1d"/></g>
+        <g class="patte"><rect x="8" y="8" width="3" height="16" rx="1.5" fill="#5c3a1d"/></g>
+        <g class="patte b"><rect x="13" y="8" width="3" height="16" rx="1.5" fill="#5c3a1d"/></g>
+        <ellipse cx="2" cy="6" rx="18" ry="8.5" fill="url(#tr-renne)"/>
+        <path d="M14 2 Q20 -8 24 -12 L30 -10 Q26 -2 20 6Z" fill="url(#tr-renne)"/>
+        <ellipse cx="30" cy="-12" rx="7" ry="4.5" fill="#8a5a30"/>
+        <path d="M26 -15 L22 -26 M24 -21 L18 -24 M28 -15 L30 -27 M29.5 -22 L35 -25" stroke="#e8d3a6" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="31" cy="-13.5" r="1.1" fill="#1b1b1b"/>
+        <circle class="nez" cx="37.5" cy="-11.5" r="7" fill="url(#tr-nez)"/>
+        <circle cx="37" cy="-11.5" r="2.4" fill="#ff3b30"/>
+        <path d="M-16 4 Q-22 2 -20 -2" stroke="#6e4422" stroke-width="3" stroke-linecap="round" fill="none"/>
+      </g>
+      <!-- patins -->
+      <path d="M40 98 Q30 98 32 88" stroke="url(#tr-or)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M40 98 H146 Q166 98 168 84 Q169 76 162 77" stroke="url(#tr-or)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M64 84 V98 M124 84 V98" stroke="url(#tr-or)" stroke-width="3"/>
+      <!-- hotte de cadeaux -->
+      <rect x="44" y="34" width="18" height="18" rx="2" fill="#1d5c47"/><rect x="51.5" y="34" width="3" height="18" fill="#ecc98a"/>
+      <rect x="58" y="28" width="16" height="24" rx="2" fill="#2a5d8f"/><rect x="64.5" y="28" width="3" height="24" fill="#f3f3f3"/>
+      <ellipse cx="60" cy="44" rx="20" ry="13" fill="#8a5a2b"/>
+      <path d="M48 36 Q60 28 72 36" stroke="#6b431f" stroke-width="2" fill="none"/>
+      <!-- caisse du traîneau -->
+      <path d="M38 52 Q36 86 66 86 H132 Q152 86 158 66 Q162 52 150 52 Q140 53 138 64 L96 64 Q92 52 80 52 Z" fill="url(#tr-rouge)"/>
+      <path d="M40 58 Q40 80 66 80 H130 Q146 80 152 64" stroke="url(#tr-or)" stroke-width="2.2" fill="none"/>
+      <circle cx="80" cy="72" r="4" fill="url(#tr-or)"/>
+      <!-- le Père Noël -->
+      <path d="M100 64 Q100 42 114 40 Q128 42 128 64 Z" fill="#c8283a"/>
+      <rect x="100" y="56" width="28" height="4" fill="#1b1b1b"/><rect x="112" y="56" width="5" height="4" fill="#ecc98a"/>
+      <circle cx="116" cy="30" r="7.5" fill="#f2c6a5"/>
+      <path d="M108 31 Q110 46 117 46 Q124 46 124 31 Q120 36 116 35 Q112 36 108 31Z" fill="#fff"/>
+      <path d="M108 27 Q110 14 122 16 Q130 20 132 28 Q124 22 120 25 L108 27Z" fill="#c8283a"/>
+      <rect x="107" y="25" width="17" height="4.5" rx="2.2" fill="#fff"/>
+      <circle cx="132.5" cy="28.5" r="3.2" fill="#fff"/>
+      <path d="M124 46 Q132 48 136 52" stroke="#c8283a" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="137" cy="52.5" r="2.8" fill="#1b1b1b"/>
+    </svg>
+  </div></div></div>
+</div>
 
 <main>
   <header>
@@ -327,6 +408,41 @@ document.querySelectorAll('.cadeau').forEach(c=>{
     c.addEventListener('mouseleave',()=>c.style.transform='');
   }
 });
+
+/* Le traîneau suit la souris : petit et loin sur les côtés, grand et tourné vers nous au centre */
+(function(){
+  const tr=document.getElementById('traineau'),sens=document.getElementById('sens'),ciel=tr.parentElement;
+  const BASE=300,survol=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  let cx=innerWidth*.1,cy=innerHeight*.3,tx=cx,ty=cy,souris=false,face=1,dernier=0,t0=performance.now();
+  addEventListener('mousemove',e=>{if(!survol)return;souris=true;tx=e.clientX;ty=e.clientY});
+  document.addEventListener('mouseleave',()=>{souris=false});
+  function boucle(now){
+    const W=innerWidth,H=innerHeight,mid=W/2;
+    if(!souris){ /* sans souris (téléphone) : il fait des allers-retours tout seul */
+      const t=(now-t0)/1000;tx=mid+Math.sin(t*.32)*W*.5;ty=H*.28+Math.sin(t*.64)*H*.12;
+    }
+    const px=cx,py=cy;cx+=(tx-cx)*.055;cy+=(ty-cy)*.055;
+    const marge=souris?Math.min(440,mid-40)*.85:0;        /* sur ordinateur, il grossit avant de passer derrière les cartes */
+    const d=Math.max(0,Math.min((Math.abs(cx-mid)-marge)/(mid-marge),1)); /* 0 au centre, 1 sur les bords */
+    const proche=Math.pow(1-d,1.35);
+    const s=.2+proche*1.05;                               /* taille */
+    if(cx<mid-30)face=1; else if(cx>mid+30)face=-1;       /* il regarde vers le centre */
+    const ry=-face*proche*52,rx=8+proche*10;              /* il se tourne vers nous */
+    const vx=cx-px,penche=Math.max(-14,Math.min(14,(cy-py)*1.2));
+    tr.style.transform=`translate3d(${cx-BASE/2}px,${cy-BASE*.2}px,0) scale(${s}) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${penche*face}deg)`;
+    tr.style.opacity=.55+proche*.45;
+    sens.style.transform=`scaleX(${face})`;
+    if(Math.hypot(vx,cy-py)>1.2&&now-dernier>45){        /* poussière d'étoiles derrière */
+      dernier=now;const p=document.createElement('div');p.className='poussiere';
+      p.style.left=(cx-face*BASE*.36*s)+'px';p.style.top=(cy+BASE*.06*s)+'px';
+      p.style.transform=`scale(${.5+s*.6})`;
+      p.style.setProperty('--px',(-face*(20+Math.random()*30))+'px');p.style.setProperty('--py',(10+Math.random()*25)+'px');
+      ciel.appendChild(p);setTimeout(()=>p.remove(),1150);
+    }
+    requestAnimationFrame(boucle);
+  }
+  requestAnimationFrame(boucle);
+})();
 
 /* Le gros cœur */
 let enCours=false;
