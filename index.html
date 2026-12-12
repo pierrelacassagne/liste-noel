@@ -3,354 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>🎄 La liste de Noël de Pierre</title>
+<title>Ma liste de Noël</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --rouge:#c8102e; --rouge-f:#8e0b20; --vert:#14532d; --vert-c:#1f7a45;
-    --or:#f5c451; --creme:#fff8ec; --nuit:#0b1d33;
+    --fond:#f6f0e6; --carte:#fffdf9; --encre:#1f2a24; --doux:#6b6459;
+    --sapin:#1f4a3a; --rouge:#a8323a; --or:#b8924a; --trait:#e7ddcc;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
   body{
-    font-family:'Nunito',system-ui,sans-serif; color:#2b1a12;
-    background:radial-gradient(ellipse at top,#16365c 0%,var(--nuit) 60%,#050d18 100%) fixed;
-    min-height:100vh; overflow-x:hidden;
+    font-family:'Inter',system-ui,sans-serif;color:var(--encre);background:var(--fond);
+    line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;
   }
-  #neige{position:fixed;inset:0;pointer-events:none;z-index:1}
-
-  /* Guirlande */
-  .guirlande{position:fixed;top:0;left:0;right:0;height:46px;z-index:5;display:flex;justify-content:space-around;pointer-events:none}
-  .guirlande::before{content:"";position:absolute;top:-30px;left:-5%;right:-5%;height:60px;border-bottom:3px solid #2d4a2d;border-radius:0 0 50% 50%/0 0 100% 100%}
-  .ampoule{width:14px;height:22px;border-radius:50% 50% 45% 45%;margin-top:18px;position:relative;animation:clignote 1.6s infinite}
-  .ampoule::before{content:"";position:absolute;top:-6px;left:3px;width:8px;height:7px;background:#3a3a3a;border-radius:2px}
-  .ampoule:nth-child(4n+1){background:#ff3b3b;--c:#ff3b3b}
-  .ampoule:nth-child(4n+2){background:#ffd23b;--c:#ffd23b;animation-delay:.4s}
-  .ampoule:nth-child(4n+3){background:#3bff7a;--c:#3bff7a;animation-delay:.8s}
-  .ampoule:nth-child(4n+4){background:#3bb8ff;--c:#3bb8ff;animation-delay:1.2s}
-  @keyframes clignote{0%,100%{box-shadow:0 0 14px 4px var(--c);opacity:1}50%{box-shadow:0 0 3px 0 var(--c);opacity:.45}}
-
-  main{position:relative;z-index:2;max-width:1060px;margin:0 auto;padding:90px 20px 60px}
+  #neige{position:fixed;inset:0;pointer-events:none;z-index:0}
+  main{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:72px 24px 80px}
 
   /* En-tête */
-  header{text-align:center;color:var(--creme);margin-bottom:34px}
-  header .sapin{font-size:64px;display:inline-block;animation:balance 3s ease-in-out infinite;transform-origin:bottom center;cursor:pointer;user-select:none}
-  @keyframes balance{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-  h1{font-family:'Mountains of Christmas',cursive;font-size:clamp(42px,7vw,76px);line-height:1.05;color:var(--or);
-     text-shadow:0 0 18px rgba(245,196,81,.55),0 4px 0 var(--rouge-f)}
-  header p.sous{font-size:clamp(17px,2.4vw,21px);margin-top:12px;opacity:.95}
+  header{text-align:center;margin-bottom:40px}
+  .sur-titre{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--or);font-weight:600}
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:14px 0 18px;color:var(--sapin)}
+  h1 em{font-style:italic;font-weight:400;color:var(--rouge)}
+  .etoile{display:inline-block;color:var(--or);animation:brille 3s ease-in-out infinite}
+  @keyframes brille{0%,100%{opacity:.5;transform:scale(.9) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(20deg)}}
+  .intro{max-width:560px;margin:0 auto;font-size:18px;color:var(--doux)}
 
-  /* Carte lettre */
-  .lettre{
-    background:var(--creme);border-radius:22px;padding:30px 32px;margin:0 auto 34px;max-width:760px;
-    box-shadow:0 18px 50px rgba(0,0,0,.45);position:relative;border:3px dashed var(--rouge);
-    font-size:18px;line-height:1.65;
-  }
-  .lettre::before{content:"💌";position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-size:44px;animation:flotte 2.6s ease-in-out infinite}
-  @keyframes flotte{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-8px)}}
-  .lettre p+p{margin-top:12px}
-  .lettre strong{color:var(--rouge)}
-
-  /* Règle importante */
+  /* Règle */
   .regle{
-    max-width:760px;margin:0 auto 40px;background:linear-gradient(135deg,var(--rouge),var(--rouge-f));
-    color:#fff;border-radius:20px;padding:22px 26px;box-shadow:0 14px 40px rgba(200,16,46,.45);
-    display:flex;gap:18px;align-items:flex-start;font-size:18px;line-height:1.55;
+    max-width:620px;margin:0 auto 44px;text-align:center;background:var(--carte);
+    border:1px solid var(--trait);border-radius:16px;padding:18px 22px;font-size:16.5px;
   }
-  .regle .ico{font-size:42px;animation:secoue 2.4s infinite}
-  @keyframes secoue{0%,86%,100%{transform:rotate(0)}88%{transform:rotate(-14deg)}92%{transform:rotate(14deg)}96%{transform:rotate(-8deg)}}
-  .regle b{color:var(--or)}
-  .regle ul{margin:8px 0 0 20px}
+  .regle strong{color:var(--rouge);font-weight:600}
 
   /* Cadeaux */
-  .cadeaux{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
+  .cadeaux{display:grid;grid-template-columns:1fr 1fr;gap:24px}
   .cadeau{
-    background:var(--creme);border-radius:26px;overflow:hidden;position:relative;
-    box-shadow:0 20px 50px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.9,.3,1.3),box-shadow .35s,filter .4s,opacity .4s;
-    transform-style:preserve-3d;
+    background:var(--carte);border:1px solid var(--trait);border-radius:22px;overflow:hidden;
+    display:flex;flex-direction:column;
+    transition:transform .35s ease,box-shadow .35s ease;
+    box-shadow:0 1px 2px rgba(31,42,36,.04),0 8px 24px rgba(31,42,36,.05);
   }
-  .cadeau:hover{transform:translateY(-10px) rotate(-1deg);box-shadow:0 30px 70px rgba(245,196,81,.35)}
-  .cadeau.choisi{outline:5px solid var(--or);box-shadow:0 0 0 10px rgba(245,196,81,.25),0 30px 70px rgba(245,196,81,.45)}
-  .cadeau.ecarte{filter:grayscale(.85) blur(.5px);opacity:.55;transform:scale(.97)}
-  .cadeau.ecarte:hover{transform:scale(.98)}
+  .cadeau:hover{transform:translateY(-6px);box-shadow:0 2px 4px rgba(31,42,36,.05),0 22px 48px rgba(31,42,36,.12)}
+  .photo{background:#fff;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:28px;position:relative;overflow:hidden}
+  .photo img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .5s ease}
+  .cadeau:hover .photo img{transform:scale(1.06)}
+  .photo .flocon{position:absolute;color:var(--or);opacity:0;font-size:16px;transition:opacity .4s,transform 1.2s ease}
+  .cadeau:hover .flocon{opacity:.9}
+  .f1{top:18px;left:22px}.f2{top:30px;right:26px;font-size:12px}.f3{bottom:22px;left:40%;font-size:11px}
+  .cadeau:hover .f1{transform:translateY(-4px) rotate(40deg)}
+  .cadeau:hover .f2{transform:translateY(4px) rotate(-30deg)}
+  .cadeau:hover .f3{transform:translateY(-6px) rotate(60deg)}
 
-  /* Ruban */
-  .ruban-v{position:absolute;top:0;height:230px;left:50%;width:26px;margin-left:-13px;background:linear-gradient(90deg,#b30d28,#e2233f,#b30d28);opacity:.55;pointer-events:none;z-index:1}
-  .noeud{position:absolute;top:-6px;right:18px;font-size:46px;z-index:3;transition:transform .5s;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
-  .cadeau:hover .noeud{transform:rotate(18deg) scale(1.15)}
-
-  .vitrine{height:230px;display:flex;align-items:center;justify-content:center;position:relative;
-    background:radial-gradient(circle at 50% 60%,#1d3b5e 0%,#0c1b2e 75%);overflow:hidden}
-  .vitrine::after{content:"";position:absolute;inset:auto 0 0 0;height:40px;background:linear-gradient(transparent,rgba(255,255,255,.08))}
-  .etoiles span{position:absolute;color:#fff;font-size:10px;opacity:.7;animation:scintille 2s infinite}
-  @keyframes scintille{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
-
-  /* Clavier SVG */
-  .clavier,.souris{position:relative;z-index:2}
-  .clavier{width:88%;max-width:330px;transition:transform .4s}
-  .cadeau:hover .clavier{transform:scale(1.05) rotate(-2deg)}
-  .touche{transition:fill .25s}
-  .souris{height:180px;transition:transform .4s}
-  .cadeau:hover .souris{transform:translateY(-6px) rotate(8deg)}
-  .roulette{animation:none}
-  .cadeau:hover .roulette{animation:tourne .6s linear infinite}
-  @keyframes tourne{0%{transform:translateY(0)}50%{transform:translateY(3px)}100%{transform:translateY(0)}}
-
-  .contenu{padding:24px 24px 26px}
-  .etiquette{display:inline-block;background:var(--vert);color:#fff;font-weight:900;font-size:13px;letter-spacing:.06em;
-    text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:10px}
-  .cadeau h2{font-size:24px;line-height:1.2;color:var(--nuit)}
-  .cadeau .pourquoi{margin:10px 0 16px;font-size:16px;line-height:1.55;color:#4a3328}
-  .prix{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
-  .prix .montant{font-size:40px;font-weight:900;color:var(--rouge)}
-  .prix .ou{font-weight:700;color:#6b4c3b}
-  .plafond{background:#fff1d6;border:2px solid var(--or);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.45;margin:10px 0 18px}
-  .plafond b{color:var(--rouge)}
-
-  .boutons{display:flex;flex-direction:column;gap:10px}
+  .texte{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+  .cadeau h2{font-family:'Fraunces',serif;font-weight:600;font-size:24px;line-height:1.2;color:var(--sapin)}
+  .marque{font-size:13px;color:var(--doux);margin-top:4px}
+  .pourquoi{margin:14px 0 20px;color:var(--doux);font-size:15.5px;flex:1}
+  .prix{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--trait);padding-top:16px}
+  .prix .montant{font-family:'Fraunces',serif;font-size:34px;font-weight:600;color:var(--encre)}
+  .prix .ou{font-size:14px;color:var(--doux)}
+  .maxi{font-size:13.5px;color:var(--rouge);margin:6px 0 18px}
   .btn{
-    display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:900;font-size:17px;
-    padding:15px 18px;border-radius:14px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;font-family:inherit;
+    display:block;text-align:center;text-decoration:none;font-weight:600;font-size:16px;
+    background:var(--sapin);color:#fff;padding:14px 18px;border-radius:12px;
+    transition:background .25s,transform .25s;
   }
-  .btn:hover{transform:translateY(-3px) scale(1.02)}
-  .btn-choisir{background:var(--vert-c);color:#fff;box-shadow:0 6px 0 var(--vert)}
-  .btn-choisir:hover{box-shadow:0 9px 0 var(--vert)}
-  .btn-acheter{background:var(--or);color:#3a2300;box-shadow:0 6px 0 #c4932b}
-  .btn-acheter:hover{box-shadow:0 9px 0 #c4932b}
-  .btn-acheter.cache{display:none}
+  .btn:hover{background:#163a2d;transform:translateY(-2px)}
+  .btn span{display:inline-block;transition:transform .25s}
+  .btn:hover span{transform:translateX(4px)}
 
-  .bandeau-choix{display:none;text-align:center;font-weight:900;color:var(--vert);font-size:17px;margin-bottom:10px}
-  .cadeau.choisi .bandeau-choix{display:block}
-
-  /* Le "ou" entre les cadeaux */
-  .un-seul{text-align:center;color:var(--creme);font-size:19px;margin:0 auto 26px;max-width:680px;line-height:1.5}
-  .un-seul .gros{font-family:'Mountains of Christmas',cursive;font-size:34px;color:var(--or);display:block}
+  .entre{display:none}
 
   /* Fin */
-  .merci{margin:46px auto 0;max-width:760px;text-align:center;color:var(--creme);font-size:19px;line-height:1.65}
-  .merci .coeur{font-size:56px;display:inline-block;animation:bat 1.2s infinite;cursor:pointer;user-select:none}
-  @keyframes bat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
-  .calin{margin-top:22px;background:rgba(255,255,255,.08);border:2px solid rgba(245,196,81,.5);border-radius:18px;padding:18px 22px;font-size:18px}
-  .signature{font-family:'Mountains of Christmas',cursive;font-size:34px;color:var(--or);margin-top:18px}
+  .fin{text-align:center;margin-top:56px}
+  .fin p{max-width:560px;margin:0 auto 10px;font-size:17px;color:var(--doux)}
+  .fin .merci{font-family:'Fraunces',serif;font-size:30px;color:var(--sapin);margin-bottom:12px}
+  .coeur{display:inline-block;color:var(--rouge);cursor:pointer;transition:transform .2s;user-select:none}
+  .coeur:hover{transform:scale(1.25)}
+  .signe{font-family:'Fraunces',serif;font-style:italic;font-size:22px;color:var(--rouge);margin-top:22px}
 
-  /* Toast */
-  #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140%);background:var(--creme);color:var(--nuit);
-    padding:14px 22px;border-radius:16px;font-weight:900;box-shadow:0 14px 40px rgba(0,0,0,.5);z-index:20;transition:transform .45s cubic-bezier(.2,.9,.3,1.3);
-    max-width:92vw;text-align:center}
-  #toast.vu{transform:translateX(-50%) translateY(0)}
+  .bisou{position:fixed;pointer-events:none;z-index:5;color:var(--rouge);font-size:20px;animation:monte 1.6s ease-out forwards}
+  @keyframes monte{to{transform:translateY(-120px) scale(1.4);opacity:0}}
 
-  .confetti{position:fixed;top:-20px;z-index:15;pointer-events:none;font-size:22px;animation:tombe linear forwards}
-  @keyframes tombe{to{transform:translateY(110vh) rotate(720deg)}}
-
-  @media (max-width:560px){
-    .lettre,.regle{font-size:16px;padding:22px 20px}
-    .regle{flex-direction:column;gap:6px}
+  @media (max-width:680px){
+    main{padding:52px 18px 64px}
+    .cadeaux{grid-template-columns:1fr}
+    .entre{display:block;text-align:center;font-family:'Fraunces',serif;font-style:italic;color:var(--or);font-size:20px;margin:-6px 0}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="neige"></canvas>
-<div class="guirlande" aria-hidden="true">
-  <span class="ampoule"></span><span class="ampoule"></span><span class="ampoule"></span><span class="ampoule"></span>
-  <span class="ampoule"></span><span class="ampoule"></span><span class="ampoule"></span><span class="ampoule"></span>
-  <span class="ampoule"></span><span class="ampoule"></span><span class="ampoule"></span><span class="ampoule"></span>
-  <span class="ampoule"></span><span class="ampoule"></span><span class="ampoule"></span><span class="ampoule"></span>
-</div>
-
 <main>
   <header>
-    <div class="sapin" id="sapin" title="Clique sur le sapin 🎄">🎄</div>
-    <h1>La liste de Noël de Pierre</h1>
-    <p class="sous">Édition spéciale Maman 🎅 (approuvée par les lutins)</p>
+    <div class="sur-titre"><span class="etoile">✦</span>&nbsp; Noël 2026 &nbsp;<span class="etoile" style="animation-delay:1.5s">✦</span></div>
+    <h1>Ma liste <em>de Noël</em></h1>
+    <p class="intro">Coucou Maman. J'ai été plutôt sage cette année (enfin, presque). Voici deux idées pour mon bureau, tu choisis celle qui te plaît.</p>
   </header>
 
-  <section class="lettre">
-    <p>Coucou Maman ❤️</p>
-    <p>J'ai été <strong>très sage</strong> cette année (bon, presque). Le Père Noël m'a dit de t'envoyer directement ma liste, alors la voilà, avec de jolis liens pour que ce soit tout simple.</p>
-    <p>Il y a <strong>deux idées</strong>, mais j'en veux <strong>une seule</strong> : tu choisis celle qui te fait le plus plaisir, et c'est parfait comme ça. 🎁</p>
-  </section>
-
-  <section class="regle" role="note">
-    <div class="ico">⚠️</div>
-    <div>
-      <b>La règle d'or des lutins :</b> si le prix a augmenté, <b>tu ne le prends pas.</b> Vraiment, promis, je ne serai pas déçu.
-      <ul>
-        <li>Le clavier : seulement s'il est à <b>33,31 € ou moins</b> sur Amazon.</li>
-        <li>La souris : seulement si elle est à <b>40,99 € ou moins</b> à la Fnac.</li>
-      </ul>
-      Les promos de Noël changent vite. Si c'est plus cher, on oublie et je ne veux rien d'autre que toi. 😇
-    </div>
-  </section>
-
-  <p class="un-seul"><span class="gros">Un seul des deux !</span>Clique sur « Je choisis celui-là », et le lien pour l'acheter apparaît.</p>
+  <p class="regle">Il m'en faut <strong>une seule des deux</strong>. Et si le prix a augmenté, <strong>ne la prends surtout pas</strong>, ce n'est pas grave du tout.</p>
 
   <section class="cadeaux">
-    <!-- CLAVIER -->
-    <article class="cadeau" data-id="clavier">
-      <div class="ruban-v"></div>
-      <div class="noeud">🎀</div>
-      <div class="vitrine">
-        <div class="etoiles" aria-hidden="true"></div>
-        <svg class="clavier" viewBox="0 0 340 130" role="img" aria-label="Clavier gaming rétroéclairé">
-          <defs>
-            <linearGradient id="arc" x1="0" x2="1">
-              <stop offset="0" stop-color="#ff3b6b"/><stop offset=".25" stop-color="#ffb13b"/>
-              <stop offset=".5" stop-color="#3bff9e"/><stop offset=".75" stop-color="#3bb8ff"/><stop offset="1" stop-color="#b03bff"/>
-            </linearGradient>
-            <filter id="lueur"><feGaussianBlur stdDeviation="5"/></filter>
-          </defs>
-          <rect x="8" y="22" width="324" height="96" rx="12" fill="url(#arc)" filter="url(#lueur)" opacity=".75"/>
-          <rect x="8" y="18" width="324" height="96" rx="12" fill="#14161b" stroke="#2c2f36" stroke-width="2"/>
-          <g id="touches"></g>
-        </svg>
+    <article class="cadeau">
+      <div class="photo">
+        <span class="flocon f1">✦</span><span class="flocon f2">✦</span><span class="flocon f3">✦</span>
+        <img src="img/clavier.jpg" alt="Clavier Logitech G213 noir, touches éclairées">
       </div>
-      <div class="contenu">
-        <span class="etiquette">Idée n°1</span>
-        <h2>Le clavier gaming Logitech G213 Prodigy</h2>
-        <p class="pourquoi">Il s'allume de toutes les couleurs, il est super agréable pour taper mes dossiers toute la journée, et le soir il sert à jouer. Bref, un clavier qui travaille et qui s'amuse. Comme moi. 😎</p>
-        <div class="prix"><span class="montant">33,31 €</span><span class="ou">sur Amazon</span></div>
-        <div class="plafond">🛑 Seulement si le prix affiché est <b>33,31 € ou moins</b>. Au-dessus, on oublie !</div>
-        <div class="bandeau-choix">✨ Excellent choix, Maman ! ✨</div>
-        <div class="boutons">
-          <button class="btn btn-choisir">🎁 Je choisis celui-là</button>
-          <a class="btn btn-acheter cache" href="https://www.amazon.fr/dp/B01L6L45ES" target="_blank" rel="noopener">🛒 Voir le clavier sur Amazon</a>
-        </div>
+      <div class="texte">
+        <h2>Le clavier</h2>
+        <div class="marque">Logitech G213 Prodigy</div>
+        <p class="pourquoi">Pour taper mes dossiers toute la journée. Il est confortable, il a un repose-poignets, et ses touches s'éclairent en couleur. Très joli sur le bureau.</p>
+        <div class="prix"><span class="montant">33,31&nbsp;€</span><span class="ou">sur Amazon</span></div>
+        <p class="maxi">Seulement si le prix est de 33,31 € ou moins.</p>
+        <a class="btn" href="https://www.amazon.fr/dp/B01L6L45ES" target="_blank" rel="noopener">Voir le clavier <span>→</span></a>
       </div>
     </article>
 
-    <!-- SOURIS -->
-    <article class="cadeau" data-id="souris">
-      <div class="ruban-v"></div>
-      <div class="noeud">🎀</div>
-      <div class="vitrine">
-        <div class="etoiles" aria-hidden="true"></div>
-        <svg class="souris" viewBox="0 0 120 180" role="img" aria-label="Souris gaming sans fil">
-          <defs>
-            <linearGradient id="corps" x1="0" x2="1" y1="0" y2="1">
-              <stop offset="0" stop-color="#3a3f4a"/><stop offset="1" stop-color="#0f1115"/>
-            </linearGradient>
-            <filter id="halo"><feGaussianBlur stdDeviation="6"/></filter>
-          </defs>
-          <ellipse cx="60" cy="96" rx="52" ry="78" fill="#3bb8ff" opacity=".45" filter="url(#halo)"/>
-          <path d="M60 10 C 100 10 108 60 106 100 C 104 150 86 172 60 172 C 34 172 16 150 14 100 C 12 60 20 10 60 10 Z" fill="url(#corps)" stroke="#4a505c" stroke-width="2"/>
-          <path d="M60 12 L60 70" stroke="#5a606c" stroke-width="2"/>
-          <path d="M16 74 Q60 84 104 74" stroke="#2a2e36" stroke-width="2" fill="none"/>
-          <rect class="roulette" x="54" y="30" width="12" height="26" rx="6" fill="#9aa3b2" stroke="#2a2e36" stroke-width="2"/>
-          <text x="60" y="135" text-anchor="middle" font-family="Nunito,Arial" font-weight="900" font-size="30" fill="#59c8ff">G</text>
-        </svg>
+    <div class="entre">ou</div>
+
+    <article class="cadeau">
+      <div class="photo">
+        <span class="flocon f1">✦</span><span class="flocon f2">✦</span><span class="flocon f3">✦</span>
+        <img src="img/souris.jpg" alt="Souris sans fil Logitech G309 noire">
       </div>
-      <div class="contenu">
-        <span class="etiquette">Idée n°2</span>
-        <h2>La souris gaming Logitech G309, sans fil</h2>
-        <p class="pourquoi">Sans fil et en Bluetooth, légère et ultra précise. Elle marche sur mon Mac pour le travail, et elle me rendra imbattable aux jeux vidéo (enfin, on verra). 🏆</p>
-        <div class="prix"><span class="montant">40,99 €</span><span class="ou">à la Fnac</span></div>
-        <div class="plafond">🛑 Seulement si le prix affiché est <b>40,99 € ou moins</b>. Au-dessus, on oublie !</div>
-        <div class="bandeau-choix">✨ Excellent choix, Maman ! ✨</div>
-        <div class="boutons">
-          <button class="btn btn-choisir">🎁 Je choisis celle-là</button>
-          <a class="btn btn-acheter cache" href="https://www.fnac.com/Souris-gaming-sans-fil-Logitech-G309-Lightspeed-Bluetooth-Noir/a20615870/w-4" target="_blank" rel="noopener">🛒 Voir la souris à la Fnac</a>
-        </div>
+      <div class="texte">
+        <h2>La souris</h2>
+        <div class="marque">Logitech G309, sans fil</div>
+        <p class="pourquoi">Sans fil, elle se connecte toute seule à mon ordinateur. Légère et précise pour travailler, et une seule pile tient des mois. Fini les fils sur le bureau.</p>
+        <div class="prix"><span class="montant">40,99&nbsp;€</span><span class="ou">à la Fnac</span></div>
+        <p class="maxi">Seulement si le prix est de 40,99 € ou moins.</p>
+        <a class="btn" href="https://www.fnac.com/Souris-gaming-sans-fil-Logitech-G309-Lightspeed-Bluetooth-Noir/a20615870/w-4" target="_blank" rel="noopener">Voir la souris <span>→</span></a>
       </div>
     </article>
   </section>
 
-  <section class="merci">
-    <div class="coeur" id="coeur" title="Clique sur le cœur">❤️</div>
-    <p>Et quoi qu'il arrive, <strong>merci Maman</strong>. Merci pour tout, toute l'année, et pas seulement à Noël.</p>
-    <div class="calin">
-      Et si rien ne te convient, ou si les prix ont augmenté, pas de souci.<br>
-      Dans ce cas je veux bien juste <strong>un gros câlin</strong>… et que tu arrêtes de me gifler. 😄🤗
-    </div>
-    <p class="signature">Je t'aime, ton fils Pierre 🎅</p>
+  <section class="fin">
+    <div class="merci">Merci Maman <span class="coeur" id="coeur" title="Clique ici">♥</span></div>
+    <p>Quoi qu'il arrive, merci pour tout.</p>
+    <p>Et si rien ne te convient, ou si c'est plus cher, je veux juste un gros câlin… et que tu arrêtes de me gifler.</p>
+    <div class="signe">Ton fils, Pierre</div>
   </section>
 </main>
 
-<div id="toast"></div>
-
 <script>
-/* ---------- Neige ---------- */
-const cv=document.getElementById('neige'),cx=cv.getContext('2d');
-let W,H,flocons=[];
+/* Neige légère */
+const cv=document.getElementById('neige'),cx=cv.getContext('2d');let W,H;
 function taille(){W=cv.width=innerWidth;H=cv.height=innerHeight}
 addEventListener('resize',taille);taille();
-for(let i=0;i<140;i++)flocons.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*3+1,v:Math.random()*.8+.3,d:Math.random()*Math.PI*2});
-let vent=0;
-addEventListener('mousemove',e=>{vent=(e.clientX/W-.5)*1.4});
-(function anim(){
-  cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.85)';cx.beginPath();
-  for(const f of flocons){
-    f.d+=.01;f.y+=f.v;f.x+=Math.sin(f.d)*.5+vent;
-    if(f.y>H){f.y=-5;f.x=Math.random()*W}
-    if(f.x>W)f.x=0;if(f.x<0)f.x=W;
-    cx.moveTo(f.x,f.y);cx.arc(f.x,f.y,f.r,0,Math.PI*2);
-  }
-  cx.fill();requestAnimationFrame(anim);
+const fl=Array.from({length:45},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+1,v:Math.random()*.35+.15,d:Math.random()*6}));
+(function a(){
+  cx.clearRect(0,0,W,H);cx.fillStyle='rgba(184,146,74,.28)';cx.beginPath();
+  for(const f of fl){f.d+=.008;f.y+=f.v;f.x+=Math.sin(f.d)*.3;if(f.y>H){f.y=-4;f.x=Math.random()*W}
+    cx.moveTo(f.x,f.y);cx.arc(f.x,f.y,f.r,0,7)}
+  cx.fill();requestAnimationFrame(a);
 })();
-
-/* ---------- Étoiles dans les vitrines ---------- */
-document.querySelectorAll('.etoiles').forEach(z=>{
-  for(let i=0;i<14;i++){const s=document.createElement('span');s.textContent='✦';
-    s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*2)+'s';z.appendChild(s)}
+/* Petits cœurs */
+document.getElementById('coeur').addEventListener('click',e=>{
+  for(let i=0;i<8;i++){const b=document.createElement('div');b.className='bisou';b.textContent='♥';
+    b.style.left=(e.clientX+(Math.random()*60-30))+'px';b.style.top=(e.clientY-10)+'px';
+    b.style.animationDelay=(i*80)+'ms';document.body.appendChild(b);setTimeout(()=>b.remove(),2400)}
 });
-
-/* ---------- Touches du clavier ---------- */
-const g=document.getElementById('touches'),ns='http://www.w3.org/2000/svg',touches=[];
-const lignes=[[14,1],[14,1],[13,1.08],[12,1.17]];
-lignes.forEach(([n,k],li)=>{
-  const larg=(304/n)-4;
-  for(let i=0;i<n;i++){
-    const r=document.createElementNS(ns,'rect');
-    r.setAttribute('x',18+i*(larg+4));r.setAttribute('y',28+li*21);
-    r.setAttribute('width',larg);r.setAttribute('height',17);r.setAttribute('rx',3);
-    r.setAttribute('class','touche');r.setAttribute('fill','#262a32');
-    r.dataset.col=i/n;g.appendChild(r);touches.push(r);
-  }
-});
-const barre=document.createElementNS(ns,'rect');
-barre.setAttribute('x',95);barre.setAttribute('y',28+4*21);barre.setAttribute('width',150);barre.setAttribute('height',14);
-barre.setAttribute('rx',3);barre.setAttribute('class','touche');barre.setAttribute('fill','#262a32');barre.dataset.col=.5;g.appendChild(barre);touches.push(barre);
-let t=0,survol=false;
-document.querySelector('[data-id="clavier"]').addEventListener('mouseenter',()=>survol=true);
-document.querySelector('[data-id="clavier"]').addEventListener('mouseleave',()=>survol=false);
-(function vague(){
-  t+=survol?0.05:0.015;
-  touches.forEach(r=>{
-    const h=((+r.dataset.col)*360+t*120)%360;
-    r.setAttribute('fill',`hsl(${h},${survol?95:70}%,${survol?58:40}%)`);
-  });
-  requestAnimationFrame(vague);
-})();
-
-/* ---------- Choix d'un seul cadeau ---------- */
-const toast=document.getElementById('toast');
-function message(txt){toast.textContent=txt;toast.classList.add('vu');clearTimeout(message.t);message.t=setTimeout(()=>toast.classList.remove('vu'),3600)}
-function pluie(n=40,emojis=['🎉','✨','🎄','⭐','❄️','🎁']){
-  for(let i=0;i<n;i++){const c=document.createElement('div');c.className='confetti';
-    c.textContent=emojis[Math.floor(Math.random()*emojis.length)];c.style.left=Math.random()*100+'vw';
-    c.style.animationDuration=(2.5+Math.random()*2.5)+'s';c.style.animationDelay=(Math.random()*.6)+'s';
-    document.body.appendChild(c);setTimeout(()=>c.remove(),6000)}
-}
-document.querySelectorAll('.cadeau').forEach(carte=>{
-  carte.querySelector('.btn-choisir').addEventListener('click',()=>{
-    document.querySelectorAll('.cadeau').forEach(c=>{
-      const moi=c===carte;
-      c.classList.toggle('choisi',moi);c.classList.toggle('ecarte',!moi);
-      c.querySelector('.btn-acheter').classList.toggle('cache',!moi);
-      c.querySelector('.btn-choisir').textContent=moi?'✅ Choisi !':(c.dataset.id==='clavier'?'🎁 Je choisis celui-là':'🎁 Je choisis celle-là');
-    });
-    pluie();
-    message(carte.dataset.id==='clavier'
-      ? '🎹 Le clavier ! Vérifie bien qu\'il est à 33,31 € ou moins 😉'
-      : '🖱️ La souris ! Vérifie bien qu\'elle est à 40,99 € ou moins 😉');
-  });
-  carte.querySelector('.btn-acheter').addEventListener('click',()=>message('🛑 Rappel des lutins : si le prix a augmenté, on ne prend pas !'));
-});
-
-/* ---------- Petits secrets ---------- */
-document.getElementById('sapin').addEventListener('click',()=>{pluie(25,['⭐','✨','🌟']);message('🎄 Ho ho ho ! Le sapin te dit merci.')});
-document.getElementById('coeur').addEventListener('click',()=>{pluie(35,['❤️','💖','🤗','💕']);message('🤗 Câlin envoyé ! (Sans gifle, hein.)')});
 </script>
 </body>
 </html>
