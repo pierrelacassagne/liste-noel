@@ -167,17 +167,19 @@ h1 i{font-weight:500;font-style:italic}
 .sapins{position:absolute;left:50%;bottom:0;width:100vw;transform:translateX(-50%);height:170px;pointer-events:none}
 
 .scene-coeur{position:fixed;inset:0;z-index:20;pointer-events:none;display:grid;place-items:center;
-  background:radial-gradient(circle,rgba(11,22,38,.55),rgba(11,22,38,0) 70%);animation:voile 2.8s ease forwards}
-@keyframes voile{0%{opacity:0}15%,75%{opacity:1}100%{opacity:0}}
-.gros{position:relative;width:min(64vw,300px);animation:gonfle 2.8s cubic-bezier(.3,1.4,.5,1) forwards;filter:drop-shadow(0 0 40px rgba(232,80,90,.65))}
+  background:radial-gradient(circle,rgba(8,16,28,.82),rgba(8,16,28,.45) 75%);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:voile 3.6s ease forwards}
+@keyframes voile{0%{opacity:0}10%,80%{opacity:1}100%{opacity:0}}
+.gros{position:relative;width:min(72vw,400px);animation:gonfle 3.6s cubic-bezier(.3,1.4,.5,1) forwards;filter:drop-shadow(0 0 40px rgba(232,80,90,.65))}
 .gros svg{display:block;width:100%}
-.gros span{position:absolute;left:0;right:0;top:36%;text-align:center;font-family:'Caveat',cursive;font-weight:700;font-size:clamp(34px,8vw,50px);color:#fff6ea;transform:rotate(-6deg)}
+.gros span{position:absolute;left:0;right:0;top:36%;text-align:center;font-family:'Caveat',cursive;font-weight:700;font-size:clamp(40px,10vw,64px);color:#fff6ea;transform:rotate(-6deg)}
 @keyframes gonfle{
   0%{transform:scale(0);opacity:0}
   22%{transform:scale(1.12);opacity:1}
   32%{transform:scale(.94)}
   42%{transform:scale(1.06)}
-  52%,74%{transform:scale(1)}
+  52%,62%{transform:scale(1)}
+  68%{transform:scale(1.07)}
+  74%,80%{transform:scale(1);opacity:1}
   100%{transform:scale(1.35);opacity:0}
 }
 .eclat{position:absolute;left:50%;top:50%;font-size:var(--t);color:var(--c);opacity:0;
@@ -339,7 +341,7 @@ document.getElementById('coeur').addEventListener('click',()=>{
   const n=26;
   for(let i=0;i<n;i++){
     const e=document.createElement('div');e.className='eclat';
-    const ang=(i/n)*Math.PI*2+Math.random()*.25,dist=150+Math.random()*170;
+    const ang=(i/n)*Math.PI*2+Math.random()*.25,dist=200+Math.random()*220;
     e.textContent=i%3?'♥':'✦';
     e.style.setProperty('--x',Math.cos(ang)*dist+'px');e.style.setProperty('--y',Math.sin(ang)*dist+'px');
     e.style.setProperty('--r',(Math.random()*80-40)+'deg');e.style.setProperty('--d',(420+Math.random()*180)+'ms');
@@ -348,7 +350,7 @@ document.getElementById('coeur').addEventListener('click',()=>{
     sc.appendChild(e);
   }
   document.body.appendChild(sc);
-  setTimeout(()=>{sc.remove();enCours=false},2900);
+  setTimeout(()=>{sc.remove();enCours=false},3700);
 });
 </script>
 </body>
